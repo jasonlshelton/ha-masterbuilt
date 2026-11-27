@@ -1,0 +1,14 @@
+{
+  "domain": "masterbuilt",
+  "name": "Masterbuilt (unofficial)",
+  "codeowners": ["@jasonlshelton"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/jasonlshelton/ha-masterbuilt",
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/jasonlshelton/ha-masterbuilt/issues",
+  "loggers": ["custom_components.masterbuilt"],
+  "requirements": ["paho-mqtt>=2.0.0"],
+  "version": "0.1.0"
+}

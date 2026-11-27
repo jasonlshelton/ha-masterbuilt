@@ -1,0 +1,71 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Masterbuilt account",
+        "description": "Sign in with your Masterbuilt app account. The client ID, authorizer name and IoT endpoint come from the Masterbuilt app; see the README for how to find them.",
+        "data": {
+          "username": "Email",
+          "password": "Password",
+          "client_id": "App client ID",
+          "authorizer_name": "AWS IoT authorizer name",
+          "iot_endpoint": "AWS IoT endpoint"
+        },
+        "data_description": {
+          "client_id": "Value of the client-id header the app sends to /api/v1/auth/login.",
+          "authorizer_name": "Value of x-amz-customauthorizer-name in the app's MQTT username.",
+          "iot_endpoint": "Host of the app's wss://<host>/mqtt connection, e.g. xxxxxxxx-ats.iot.us-east-2.amazonaws.com."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-enter your Masterbuilt password",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Login was rejected. Check your email, password and app client ID.",
+      "cannot_connect": "Could not reach the Masterbuilt cloud.",
+      "no_devices": "Logged in, but no paired grills or smokers were found on this account.",
+      "unknown": "Unexpected error; check the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This Masterbuilt account is already set up.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Masterbuilt app values",
+        "description": "Update these if Masterbuilt changes them in a new app version.",
+        "data": {
+          "client_id": "App client ID",
+          "authorizer_name": "AWS IoT authorizer name",
+          "iot_endpoint": "AWS IoT endpoint"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "door": { "name": "Door" },
+      "power": { "name": "Power" },
+      "cook_running": { "name": "Cook running" },
+      "heating": { "name": "Heating" },
+      "heating_zone": { "name": "Heating {zone}" }
+    },
+    "number": {
+      "set_temp": { "name": "Set temperature" },
+      "set_temp_zone": { "name": "Set temperature {zone}" },
+      "probe_target": { "name": "Probe {probe} alarm" }
+    },
+    "sensor": {
+      "cabinet_temp": { "name": "Cabinet temperature" },
+      "probe_temp": { "name": "Probe {probe}" },
+      "wifi_signal": { "name": "WiFi signal" },
+      "errors": { "name": "Error codes" }
+    }
+  }
+}
