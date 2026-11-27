@@ -14,7 +14,7 @@
         "data_description": {
           "client_id": "Value of the client-id header the app sends to /api/v1/auth/login.",
           "authorizer_name": "Value of x-amz-customauthorizer-name in the app's MQTT username.",
-          "iot_endpoint": "Host of the app's wss://<host>/mqtt connection, e.g. xxxxxxxx-ats.iot.us-east-2.amazonaws.com."
+          "iot_endpoint": "Host name from the app's wss://.../mqtt connection, for example xxxxxxxx-ats.iot.us-east-2.amazonaws.com."
         }
       },
       "reauth_confirm": {
