@@ -56,7 +56,7 @@ Copy `custom_components/masterbuilt` into your HA `config/custom_components/` fo
 This repo deliberately doesn't ship those app values. You can find them by watching the app's traffic once:
 
 1. Install [mitmproxy](https://mitmproxy.org/) on a computer and run `mitmweb --mode wireguard`.
-2. On an **iPhone or iPad**, install the WireGuard app, scan the QR code mitmweb shows, and turn the tunnel on. Visit `http://mitm.it`, install the iOS profile, then enable it under **Settings → General → About → Certificate Trust Settings**. (Android ignores user certificates for most apps, so iOS is much easier.)
+2. On an **iPhone or iPad**, install the WireGuard app, scan the QR code mitmweb shows, and turn the tunnel on. Visit `http://mitm.it`, install the iOS profile, then enable it under **Settings → General → About → Certificate Trust Settings**. (Only have Android? See [Using Android](#using-android) below. Borrowing any iPhone or iPad for 10 minutes is still the easiest route.)
 3. Open the Masterbuilt app, log out, and log back in.
 4. In mitmweb:
    - **App client ID:** open the `POST cas.masterbuilt.com/api/v1/auth/login` request and copy the value of the `client-id` header.
@@ -65,6 +65,30 @@ This repo deliberately doesn't ship those app values. You can find them by watch
 5. Turn off the tunnel and remove the mitmproxy profile from the device when you're done.
 
 If Masterbuilt changes these values in a future app release, update them under the integration's **Configure** button. You don't need to remove and re-add it.
+
+### Using Android
+
+Routing the traffic works the same as on iOS: install the WireGuard app and scan mitmweb's QR code. The catch is the certificate. Since Android 7, apps ignore certificates you install yourself unless the app opts in, so the Masterbuilt app will refuse mitmproxy's certificate and you'll see failed connections and no data. Pick one way around it:
+
+**Option 1: patch the app with apk-mitm (no root needed)**
+
+1. Get the Masterbuilt APK, either from your phone (`adb shell pm path <package>`, then `adb pull` each file it lists) or from a mirror such as APKMirror. If the app ships as split APKs (`.apks`/`.xapk`), apk-mitm handles those too.
+2. On a computer with Node.js, run `npx apk-mitm <file>`. It rewrites the app's network security config to trust user certificates and re-signs it.
+3. Uninstall the Play Store version, then install the patched one (`adb install` the output, or `adb install-multiple` for split APKs).
+4. With the WireGuard tunnel on, visit `http://mitm.it`, download the Android certificate, and install it under **Settings → Security → Encryption & credentials → Install a certificate → CA certificate**. The exact path varies by phone.
+5. Follow step 3 onward in the main instructions.
+
+Notes: the patched app can't update from the Play Store, so uninstall it and reinstall from the Play Store when you're done. If the app ever adds certificate pinning or checks its own signature, the patched copy may refuse to connect; the iOS app showed no pinning as of v1.1.44.
+
+**Option 2: a rooted phone**
+
+Install mitmproxy's certificate into the *system* certificate store with a Magisk module. On Android 14 and later, system certificates live in a different place, so use a module that supports that. The unmodified Play Store app will then trust mitmproxy.
+
+**Option 3: an Android emulator**
+
+In Android Studio, create a virtual device with a **Google APIs** image (not a Google Play image, which can't be rooted). Run `adb root`, push mitmproxy's certificate into the system store, then sideload the Masterbuilt APK. It's the most setup, but it doesn't touch your real phone.
+
+When you're done with any option, remove mitmproxy's certificate and turn off the tunnel.
 
 ## Known limitations
 
